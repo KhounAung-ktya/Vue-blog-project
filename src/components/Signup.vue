@@ -1,13 +1,14 @@
 <template>
-    <!-- Header status -->
+  <!-- Header status -->
   <div class="mt-2">
     <h3>registrator</h3>
   </div>
-   <!-- registration Form -->
+  <!-- registration Form -->
   <form @submit.prevent="signUp">
-    <input type="text" placeholder="Name" v-model="userName" />
+    <input type="text" placeholder="Name" v-model="displayName" />
     <input type="email" placeholder="Email" v-model="userEmail" />
     <input type="password" placeholder="Password" v-model="userPassword" />
+    <div class="error" v-if="error">{{ error }}</div>
     <button class="btn btn-outline-light">Signup</button>
     <!-- fontawesome Icon -->
     <div>
@@ -19,21 +20,28 @@
 </template>
 
 <script>
-import { ref } from 'vue';
+import userAccount from "@/composables/userAccount";
+import { ref } from "vue";
 
 export default {
-  setup(){
-    let userName = ref("");
+  setup() {
+    let displayName = ref("");
     let userEmail = ref("");
     let userPassword = ref("");
+    let { error, createAccount } = userAccount();
     // function for user registration
-    let signUp = async()=>{
-       
-    }
-    
+    let signUp = async() => {
+      let res = await createAccount(
+        userEmail.value,
+        userPassword.value,
+        displayName.value,
+      );
 
-    return{userName,userEmail,userPassword,signUp}
-  }  
+      
+    };
+
+    return { displayName, userEmail, userPassword, signUp, error };
+  },
 };
 </script>
 

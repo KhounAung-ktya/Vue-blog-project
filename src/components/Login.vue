@@ -8,6 +8,7 @@
   <form @submit.prevent="logIn">
     <input type="email" placeholder="Email" v-model="userEmail" />
     <input type="password" placeholder="Password" v-model="userPassword" />
+    <div class="error" v-if="error"> {{ error }}</div>
     <button class="btn btn-outline-light">Login</button>
     <!-- fontawesome Icon -->
     <div>
@@ -19,18 +20,26 @@
 </template>
 
 <script>
+import userAccount from "@/composables/userAccount";
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 
 export default {
   setup() {
     let userEmail = ref("");
     let userPassword = ref("");
+    let router = useRouter();
+    let {error,signIn} = userAccount();
     // function for user login
-    let logIn = () => {
-      console.log(userEmail.value, userPassword.value);
+    let logIn = async() => {
+      let res = await signIn(userEmail.value,userPassword.value)
+      if(res){
+        router.push('/home')
+      }
+      
     };
     
-    return { userEmail, userPassword, logIn };
+    return { userEmail, userPassword, logIn, error };
   },
 };
 </script>

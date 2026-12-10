@@ -1,16 +1,69 @@
-*{
-    box-sizing: border-box;
+* {
+  box-sizing: border-box;
 }
 
-body{
-    background-color:aliceblue
+body {
+  background-color: aliceblue;
+}
+/* Login and SignUp */
+.container {
+  margin: 170px auto;
+  background-color: #5f9ea0;
+  padding: 30px;
+  width: 900px;
+  border-radius: 10px;
+  color: #f0ffff;
+  text-align: center;
 }
 
-.container{
-    margin: 170px auto;
-    background-color: #5F9EA0;
-    padding: 30px;
-    width: 900px;
-    border-radius: 10px;
-    color: #F0FFFF;
+.error {
+  color: red;
+  font-size: 15px;
 }
+
+nav {
+  background-color: #5f9ea0;
+  width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+  color: #f0ffff;
+  border-radius: 9px;
+}
+
+nav div p {
+  margin: 10px;
+}
+
+a.router-link-active{
+    color: #f0ffff;
+    text-decoration: none;
+    outline: none;
+}
+
+/* Create post Form  */
+.create-post {
+  width: 1150px;
+  margin: auto;
+  background-color: #d2e5e5;
+  border-radius: 9px;
+}
+
+header {
+  padding: 10px 20px;
+}
+
+form {
+  padding: 10px 20px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #808080;
+}
+ /* Create Post Form */
