@@ -1,5 +1,5 @@
 <template>
-  <div class="container welcome">
+  <div class="welcome">
     <!-- Login Component -->
     <div v-if="showLogin">
       <Login></Login>

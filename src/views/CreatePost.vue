@@ -1,13 +1,13 @@
 <template>
   <Navbar></Navbar>
-  <div class="create-post">
+  <div class="container">
     <header>
       <h2 class="fw-bolder">Create a post</h2>
       <p>
         Title and body are enough. The post is public as soon as you publish.
       </p>
     </header>
-    <form>
+    <form @submit.prevent="addPost">
       <label>Title</label>
       <input
         v-model="title"
@@ -18,7 +18,7 @@
       />
       <label>Content</label>
       <textarea
-        v-model="title"
+        v-model="content"
         rows="12"
         required
         placeholder="One detail you still remember"
@@ -26,7 +26,9 @@
 
       <div class="d-flex justify-content-end gap-3 my-2">
         <button class="form-btn">Publish</button>
-        <button class="secondary">Cancel</button>
+        <router-link :to="{name:'home'}" class="secondary">
+          Cancel
+        </router-link>
       </div>
     </form>
   </div>
@@ -35,18 +37,31 @@
 <script>
 import userAccount from "@/composables/userAccount";
 import Navbar from "../components/Navbar";
+import useCollection from "@/composables/useCollection";
+import { ref } from "vue";
+import { timestamp } from "@/firebase/config";
 import { useRouter } from "vue-router";
-import { watch } from "vue";
 export default {
   components: { Navbar },
   setup(){
+    let title =ref("");
+    let content =ref("");
     let {user} = userAccount();
     let router = useRouter();
-    watch(user,()=>{
-        if(!user.value){
-            router.push("/");
-        }
-    })
+    let {error,createDoc} = useCollection("posts");
+    let addPost = async()=>{
+      let postData = {
+        title:title.value,
+        content:content.value,
+        name:user.value.displayName,
+        userId:user.value.uid,
+        created_at:timestamp()
+      }
+      await createDoc(postData);
+      router.push('/home');
+    }
+    return {error,title,content,addPost};
+   
   }
 };
 </script>
@@ -64,6 +79,9 @@ export default {
   padding: 10px 13px;
   border-radius: 20px;
   border: 1px solid aliceblue;
+  text-decoration: none;
+  outline: none;
+  color: black;
 }
 
 label {

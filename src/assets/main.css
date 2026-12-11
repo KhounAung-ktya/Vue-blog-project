@@ -5,8 +5,17 @@
 body {
   background-color: aliceblue;
 }
+h1,h2,h3,h4,h5,h6{
+  font-family: Merriweather;
+  font-style: italic;
+}
+
+p{
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
 /* Login and SignUp */
-.container {
+.welcome {
   margin: 170px auto;
   background-color: #5f9ea0;
   padding: 30px;
@@ -24,7 +33,7 @@ body {
 nav {
   background-color: #5f9ea0;
   width: 1200px;
-  margin: 30px auto;
+  margin: 20px auto;
   padding: 20px;
   color: #f0ffff;
   border-radius: 9px;
@@ -34,16 +43,16 @@ nav div p {
   margin: 10px;
 }
 
-a.router-link-active{
+/* a.router-link-active{
     color: #f0ffff;
     text-decoration: none;
     outline: none;
-}
+} */
 
 /* Create post Form  */
-.create-post {
+.container {
   width: 1150px;
-  margin: auto;
+  margin: 0 auto;
   background-color: #d2e5e5;
   border-radius: 9px;
 }

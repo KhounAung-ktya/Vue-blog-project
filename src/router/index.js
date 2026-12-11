@@ -3,6 +3,7 @@ import Home from "../views/Home.vue";
 import Welcome from "@/views/Welcome.vue";
 import CreatePost from "@/views/CreatePost.vue";
 import { auth } from "@/firebase/config.js";
+import Detail from "@/views/Detail.vue";
 
 const routes = [
   {
@@ -37,6 +38,20 @@ const routes = [
     path: "/createPost",
     name: "CreatePost",
     component: CreatePost,
+     beforeEnter(to,from,next){
+      let user = auth.currentUser;
+      if(user){
+        next();
+      }else{
+        next({name:"Welcome"})
+      }
+    }
+  },
+
+  {
+    path: "/detail",
+    name: "Detail",
+    component: Detail,
      beforeEnter(to,from,next){
       let user = auth.currentUser;
       if(user){

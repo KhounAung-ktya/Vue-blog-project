@@ -22,9 +22,11 @@
 <script>
 import userAccount from "@/composables/userAccount";
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 
 export default {
   setup() {
+    let router = useRouter();
     let displayName = ref("");
     let userEmail = ref("");
     let userPassword = ref("");
@@ -34,10 +36,12 @@ export default {
       let res = await createAccount(
         userEmail.value,
         userPassword.value,
-        displayName.value,
+        displayName.value
       );
+      if(res){
+        router.push('/home')
+      }
 
-      
     };
 
     return { displayName, userEmail, userPassword, signUp, error };
