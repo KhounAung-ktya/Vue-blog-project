@@ -28,13 +28,14 @@ export default {
   setup() {
     let userEmail = ref("");
     let userPassword = ref("");
-    let router = useRouter();
     let {error,signIn} = userAccount();
+    let router = useRouter();
     // function for user login
     let logIn = async() => {
       let res = await signIn(userEmail.value,userPassword.value)
       if(res){
-        router.push('/home')
+        console.log(res.user);
+       router.push({name:'home'}) 
       }
       
     };

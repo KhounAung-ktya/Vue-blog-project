@@ -5,7 +5,7 @@
   </div>
   <!-- registration Form -->
   <form @submit.prevent="signUp">
-    <input type="text" placeholder="Name" v-model="displayName" />
+    <input type="text" placeholder="Name" maxlength="7" v-model="displayName" />
     <input type="email" placeholder="Email" v-model="userEmail" />
     <input type="password" placeholder="Password" v-model="userPassword" />
     <div class="error" v-if="error">{{ error }}</div>
@@ -26,10 +26,10 @@ import { useRouter } from "vue-router";
 
 export default {
   setup() {
-    let router = useRouter();
     let displayName = ref("");
     let userEmail = ref("");
     let userPassword = ref("");
+    let router = useRouter();
     let { error, createAccount } = userAccount();
     // function for user registration
     let signUp = async() => {
@@ -39,7 +39,8 @@ export default {
         displayName.value
       );
       if(res){
-        router.push('/home')
+        console.log(res.user);
+        router.push({name:'home'})
       }
 
     };

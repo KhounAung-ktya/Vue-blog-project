@@ -5,7 +5,7 @@
     <p class="body">
       {{ cutBodyPost }}
     </p>
-    <router-link :to="{ name: 'Detail' }">
+    <router-link :to="{ name: 'Detail', params:{id:post.id} }">
       <button class="btn btn-outline-secondary rounded-5 me-2">Read</button>
     </router-link>
     <button v-if="isOwner" @click="remove(post.id)" class="btn btn-outline-danger  rounded-5">delete</button>
@@ -13,17 +13,17 @@
 </template>
 
 <script>
-import userAccount from "@/composables/userAccount";
+import getUser from "@/composables/getUser";
 import { db } from "@/firebase/config";
 import { computed, ref } from "vue";
 
 export default {
   props: ["post"],
   setup(props) {
-    let { user } = userAccount();
+    let { user } = getUser();
     let error = ref(null);
     let isOwner = computed(() => {
-      return props.post.userId === user.value.uid;
+      return props.post.userId === user.value?.uid;
     });
 
     let cutBodyPost = computed(() => {

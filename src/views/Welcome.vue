@@ -1,4 +1,5 @@
 <template>
+  
   <div class="welcome">
     <!-- Login Component -->
     <div v-if="showLogin">
@@ -31,12 +32,18 @@ export default {
 
   setup() {
     let showLogin = ref(true);
+ 
     return { showLogin };
   },
 };
 </script>
 
 <style>
+header h1{
+  text-align: center;
+  margin: 45px 0;
+}
+
 .welcome form {
   width: 300px;
   margin: 20px auto;
@@ -47,15 +54,6 @@ export default {
   font-weight: bolder;
 }
 
-.welcome input {
-  width: 100%;
-  padding: 10px;
-  border-radius: 7px;
-  border: 1px solid #eee;
-  outline: none;
-  color: #808080;
-  margin: 10px auto;
-}
 .welcome span {
   font-weight: bold;
   text-decoration: underline;

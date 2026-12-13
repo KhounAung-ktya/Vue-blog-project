@@ -35,18 +35,18 @@
 </template>
 
 <script>
-import userAccount from "@/composables/userAccount";
 import Navbar from "../components/Navbar";
 import useCollection from "@/composables/useCollection";
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import { timestamp } from "@/firebase/config";
 import { useRouter } from "vue-router";
+import getUser from "@/composables/getUser";
 export default {
   components: { Navbar },
   setup(){
     let title =ref("");
     let content =ref("");
-    let {user} = userAccount();
+    let {user} = getUser();
     let router = useRouter();
     let {error,createDoc} = useCollection("posts");
     let addPost = async()=>{
@@ -60,6 +60,12 @@ export default {
       await createDoc(postData);
       router.push('/home');
     }
+    watch(user,()=>{
+      if(!user.value){
+        router.push({name:'Welcome'})
+      }
+    })
+    
     return {error,title,content,addPost};
    
   }

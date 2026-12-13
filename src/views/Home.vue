@@ -1,34 +1,30 @@
 <template>
   <Navbar></Navbar>
   <div>
-    <PostList :posts="posts"></PostList>
+    <PostList></PostList>
   </div>
 </template>
 
 <script>
 import PostList from "../components/PostList";
-import userAccount from "@/composables/userAccount";
 import Navbar from "../components/Navbar";
 import { useRouter } from "vue-router";
-import getPosts from "@/composables/getPosts";
 import { watch } from "vue";
+import getUser from "@/composables/getUser";
 export default {
   components: {
     PostList,
     Navbar,
   },
   setup() {
-    let { error, posts, load } = getPosts();
-    let { user } = userAccount();
     let router = useRouter();
-      watch(user, ()=>{
-          if(!user.value){
-            router.push('/')
-          }
-      })
-
-    load();
-    return { error, posts };
+    let {user} = getUser();
+    watch(user, ()=>{
+      if(!user.value){
+          router.push({name:'Welcome'})
+      }
+    })
+  
   },
 };
 </script>

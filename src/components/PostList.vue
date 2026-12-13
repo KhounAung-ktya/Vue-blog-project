@@ -6,24 +6,32 @@
       verify email.
     </p>
   </div>
-  <div v-if="posts.length>0">
+  <div v-if="posts.length > 0">
     <div v-for="post in posts" :key="post.id">
       <SinglePost :post="post"></SinglePost>
     </div>
   </div>
 
   <div v-else>
-      <Spinner></Spinner>
+    <Spinner></Spinner>
   </div>
 </template>
 
 <script>
-import Spinner from './Spinner'
+import Spinner from "./Spinner";
 import SinglePost from "./SinglePost";
+import getPosts from "@/composables/getPosts";
 export default {
   components: {
-    Spinner, SinglePost },
-  props: ["posts"],
+    Spinner,
+    SinglePost,
+  },
+  setup() {
+    let { error, posts, load } = getPosts();
+    load();
+
+    return { error, posts };
+  },
 };
 </script>
 

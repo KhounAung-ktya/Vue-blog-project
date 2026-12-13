@@ -49,9 +49,10 @@ const routes = [
   },
 
   {
-    path: "/detail",
+    path: "/detail/:id",
     name: "Detail",
     component: Detail,
+    props:true,
      beforeEnter(to,from,next){
       let user = auth.currentUser;
       if(user){

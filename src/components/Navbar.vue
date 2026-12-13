@@ -1,48 +1,67 @@
 <template>
-  <nav v-if="user" class="d-flex justify-content-between align-items-center position-sticky top-0">
-    <h2>Kaze <i class="fa-solid fa-wind"></i></h2>
-    <div class="d-flex align-items-center">
-      <button class="backHome me-2" @click="backHome"><i class="mx-auto d-block fa-solid fa-align-left"></i>Posts</button>
+  <nav
+    v-if="user"
+    class="d-flex justify-content-between align-items-center position-sticky top-0"
+  >
+    <h2 class="logo">Kaze <i class="fa-solid fa-wind"></i></h2>
+    <div class="d-flex align-items-center navBar-item">
+      <div>
+        <router-link
+          :to="{ name: 'home' }"
+          class="text-light text-decoration-none"
+        >
+          <p>
+            <i class="mb-1 mx-auto d-block fa-solid fa-align-left"></i>Posts
+          </p>
+        </router-link>
+      </div>
 
-      <router-link :to="{ name: 'CreatePost' }" class=" text-light text-decoration-none">
-        <p><i class="mb-1 mx-auto d-block fa-solid fa-plus"></i>Create</p>
-      </router-link>
-      <p>
-        <i class="mb-1 mx-auto d-block fa-solid fa-user"></i
-        >{{ user.displayName }}
-      </p>
+      <div>
+        <router-link
+          :to="{ name: 'CreatePost' }"
+          class="text-light text-decoration-none"
+        >
+          <p><i class="mb-1 mx-auto d-block fa-solid fa-plus"></i>Create</p>
+        </router-link>
+      </div>
+      <div>
+        <p>
+          <i class="mb-1 mx-auto d-block fa-solid fa-user"></i
+          >{{ user.displayName }}
+        </p>
+      </div>
       <button @click="logOut" class="ms-2 btn btn-outline-light">LogOut</button>
     </div>
   </nav>
 </template>
 
 <script>
+import getUser from "@/composables/getUser";
 import userAccount from "@/composables/userAccount";
-import { useRouter } from "vue-router";
 export default {
   setup() {
-    let router = useRouter();
-    let backHome = ()=> router.push('/home');
-    let { user, signOut } = userAccount();
-    let logOut = () => {
-      signOut();
-      router.push("/");
-      console.log("user logged out");
+    let { signOut } = userAccount();
+    let { user } = getUser();
+    let logOut = async () => {
+      await signOut();
+
+      console.log(user.value);
     };
 
-    return { user, logOut, backHome };
+    return { user, logOut };
   },
 };
 </script>
 
 <style>
-  .backHome{
-    background-color: transparent;
-    outline: none;
-    border: none;
-    color: white;
-    margin-top: 4px;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    
-  }
+.logo {
+  margin: 0 20px;
+}
+
+.navBar-item div{ 
+  max-width: 100px;
+  text-align: center;
+  width: 70px;
+  height: 65px;
+}
 </style>

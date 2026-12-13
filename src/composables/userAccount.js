@@ -1,11 +1,6 @@
 import { ref } from "vue";
 import { auth } from "../firebase/config";
 let error = ref(null);
-let user = ref(auth.currentUser);
-// get user
-auth.onAuthStateChanged((_user) => {
-  user.value = _user;
-});
 // function for signUp
 let createAccount = async (email, password, displayName) => {
   try {
@@ -37,13 +32,15 @@ let signIn = async (email, password) => {
 let signOut = async () => {
   try {
     await auth.signOut();
+    console.log("user Logged out");
   } catch (err) {
     error.value = err.message;
+    console.log(err.value);
   }
 };
 
 let userAccount = () => {
-  return { error, createAccount, signIn, signOut, user };
+  return { error, createAccount, signIn, signOut };
 };
 
 export default userAccount;
