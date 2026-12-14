@@ -10,8 +10,8 @@ h1,h2,h3,h4,h5,h6{
   font-style: italic;
 }
 
-p{
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+p:not(.time){
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
   font-size: 16px;
 }
 
@@ -19,8 +19,8 @@ p{
 .welcome {
   margin: 70px auto;
   background-color: #5f9ea0;
-  padding: 30px;
-  width: 900px;
+  padding: 20px;
+  width: 700px;
   border-radius: 10px;
   color: #f0ffff;
   text-align: center;
@@ -33,7 +33,7 @@ p{
 
 nav {
   background-color: #5f9ea0;
-  width: 1200px;
+  width: 1100px;
   margin: 20px auto;
   padding: 20px;
   color: #f0ffff;
@@ -45,7 +45,7 @@ nav div p {
 }
 
 .container {
-  width: 1150px;
+  width: 1100px;
   margin: auto;
   background-color: #d2e5e5;
   border-radius: 9px;

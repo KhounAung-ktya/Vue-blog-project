@@ -2,7 +2,7 @@
     <!-- Header status -->
   <div class="mt-2">
     <h3>Login</h3>
-    <p class="fw-bold">Please enter your email and password</p>
+    <p class="fw-bold">Please enter your email and password!</p>
   </div>
   <!-- Login Form -->
   <form @submit.prevent="logIn">

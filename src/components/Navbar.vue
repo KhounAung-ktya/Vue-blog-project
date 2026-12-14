@@ -27,10 +27,10 @@
       <div>
         <p>
           <i class="mb-1 mx-auto d-block fa-solid fa-user"></i
-          >{{ user.displayName }}
+          >{{ user?.displayName }}
         </p>
       </div>
-      <button @click="logOut" class="ms-2 btn btn-outline-light">LogOut</button>
+      <button @click="logOut" class="btnLogOut">LogOut</button>
     </div>
   </nav>
 </template>
@@ -44,8 +44,6 @@ export default {
     let { user } = getUser();
     let logOut = async () => {
       await signOut();
-
-      console.log(user.value);
     };
 
     return { user, logOut };
@@ -58,10 +56,26 @@ export default {
   margin: 0 20px;
 }
 
-.navBar-item div{ 
+.navBar-item div {
   max-width: 100px;
   text-align: center;
   width: 70px;
   height: 65px;
+}
+
+.btnLogOut {
+  width: 75px;
+  margin: 0 15px;
+  background-color: transparent;
+  border: 1px solid aliceblue;
+  padding: 10px;
+  border-radius: 20px;
+  color: aliceblue;
+}
+
+.btnLogOut:hover {
+  background-color: aliceblue;
+  color: black;
+  transition: 0.5s;
 }
 </style>

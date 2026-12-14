@@ -1,17 +1,15 @@
 <template>
   <div class="title">
-    <h1 class="fw-bolder">Latest Posts</h1>
+    <h1 class="fw-bolder">Recent Posts</h1>
     <p>
-      Anyone can read. Signed-in users can publish immediately, even before they
-      verify email.
+     Fresh insights for curious minds. Join in and publish your first post.
     </p>
   </div>
   <div v-if="posts.length > 0">
-    <div v-for="post in posts" :key="post.id">
+    <div v-for="post in formattedPosts" :key="post.id">
       <SinglePost :post="post"></SinglePost>
     </div>
   </div>
-
   <div v-else>
     <Spinner></Spinner>
   </div>
@@ -21,6 +19,8 @@
 import Spinner from "./Spinner";
 import SinglePost from "./SinglePost";
 import getPosts from "@/composables/getPosts";
+import { computed } from "vue";
+import {formatDistanceToNow} from "date-fns";
 export default {
   components: {
     Spinner,
@@ -29,15 +29,24 @@ export default {
   setup() {
     let { error, posts, load } = getPosts();
     load();
+    let formattedPosts = computed(()=>{
+      return posts.value.map((post)=>{
+        let formatTime = formatDistanceToNow(post.created_at.toDate())
+          return {...post, created_at:formatTime}
+        
+      })
+    })
 
-    return { error, posts };
+    
+    return { error, posts, formattedPosts };
   },
 };
 </script>
 
 <style>
 .title {
-  width: 1000px;
+  width: 1100px;
   margin: auto;
 }
+
 </style>

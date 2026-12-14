@@ -2,10 +2,11 @@
   <!-- Header status -->
   <div class="mt-2">
     <h3>registrator</h3>
+    <p>Sign Up with Email and Password!</p>
   </div>
   <!-- registration Form -->
   <form @submit.prevent="signUp">
-    <input type="text" placeholder="Name" maxlength="7" v-model="displayName" />
+    <input type="text" placeholder="Name" maxlength="8" required v-model="displayName" />
     <input type="email" placeholder="Email" v-model="userEmail" />
     <input type="password" placeholder="Password" v-model="userPassword" />
     <div class="error" v-if="error">{{ error }}</div>

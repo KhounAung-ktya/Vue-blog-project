@@ -2,9 +2,9 @@
   <Navbar></Navbar>
   <div class="container">
     <header>
-      <h2 class="fw-bolder">Create a post</h2>
+      <h2 class="fw-bolder">Share Your Story</h2>
       <p>
-        Title and body are enough. The post is public as soon as you publish.
+        Add a title, write your thoughts, and publish. Everyone can read it right away.
       </p>
     </header>
     <form @submit.prevent="addPost">
@@ -25,7 +25,7 @@
       ></textarea>
 
       <div class="d-flex justify-content-end gap-3 my-2">
-        <button class="form-btn">Publish</button>
+        <button class="btnAdd">Publish</button>
         <router-link :to="{name:'home'}" class="secondary">
           Cancel
         </router-link>
@@ -54,6 +54,7 @@ export default {
         title:title.value,
         content:content.value,
         name:user.value.displayName,
+        email:user.value.email,
         userId:user.value.uid,
         created_at:timestamp()
       }
@@ -73,7 +74,7 @@ export default {
 </script>
 
 <style>
-.form-btn {
+.btnAdd {
   background-color: #5f9ea0;
   padding: 10px 13px;
   border-radius: 20px;
@@ -84,10 +85,22 @@ export default {
   background-color: transparent;
   padding: 10px 13px;
   border-radius: 20px;
-  border: 1px solid aliceblue;
+  border: 1px solid #5f9ea0;
   text-decoration: none;
   outline: none;
   color: black;
+  margin-right: 15px ;
+}
+
+.secondary:hover{
+  background-color: #5f9ea0;
+  color: aliceblue;
+  transition: 0.5s;
+}
+
+.btnAdd:hover{
+  opacity: 0.8;
+  transition: 0.5s;
 }
 
 label {
