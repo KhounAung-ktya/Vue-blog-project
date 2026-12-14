@@ -6,7 +6,13 @@
   </div>
   <!-- registration Form -->
   <form @submit.prevent="signUp">
-    <input type="text" placeholder="Name" maxlength="8" required v-model="displayName" />
+    <input
+      type="text"
+      placeholder="Name"
+      maxlength="8"
+      required
+      v-model="displayName"
+    />
     <input type="email" placeholder="Email" v-model="userEmail" />
     <input type="password" placeholder="Password" v-model="userPassword" />
     <div class="error" v-if="error">{{ error }}</div>
@@ -33,17 +39,15 @@ export default {
     let router = useRouter();
     let { error, createAccount } = userAccount();
     // function for user registration
-    let signUp = async() => {
+    let signUp = async () => {
       let res = await createAccount(
         userEmail.value,
         userPassword.value,
-        displayName.value
+        displayName.value,
       );
-      if(res){
-        console.log(res.user);
-        router.push({name:'home'})
+      if (res) {
+        router.push({ name: "home" });
       }
-
     };
 
     return { displayName, userEmail, userPassword, signUp, error };

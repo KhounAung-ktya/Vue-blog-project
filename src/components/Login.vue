@@ -34,7 +34,6 @@ export default {
     let logIn = async() => {
       let res = await signIn(userEmail.value,userPassword.value)
       if(res){
-        console.log(res.user);
        router.push({name:'home'}) 
       }
       

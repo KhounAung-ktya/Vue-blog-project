@@ -28,6 +28,7 @@ export default {
   setup(props) {
     let { user } = getUser();
     let error = ref(null);
+    // Check Owner For Delete Post
     let isOwner = computed(() => {
       return props.post.userId === user.value?.uid;
     });
@@ -64,16 +65,16 @@ export default {
   padding: 5px;
 }
 
-.btnRead{
+.btnRead {
   width: 70px;
   background-color: transparent;
-  border: 1px solid #5f9ea0 ;
+  border: 1px solid #5f9ea0;
   padding: 10px;
-  border-radius: 20px ;
+  border-radius: 20px;
   margin: 0 15px;
 }
 
-.btnRead:hover{
+.btnRead:hover {
   background-color: #5f9ea0;
   color: aliceblue;
   transition: 0.5s;
