@@ -1,5 +1,4 @@
 <template>
-  
   <div class="welcome">
     <!-- Login Component -->
     <div v-if="showLogin">
@@ -32,14 +31,14 @@ export default {
 
   setup() {
     let showLogin = ref(true);
- 
+
     return { showLogin };
   },
 };
 </script>
 
 <style>
-header h1{
+header h1 {
   text-align: center;
   margin: 45px 0;
 }
